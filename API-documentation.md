@@ -879,7 +879,8 @@ typedef NS_ENUM(NSUInteger, MoppLibErrorCode)
 | moppLibErrorPinMatchesOldCode | 10019 | New pin must be different from old pin or puk
 | moppLibErrorReaderSelectionCanceled | 10020 | User canceled card reader selection
 | moppLibErrorRestrictedApi | 10021 | Restricted API. Some functionality is not available for third-party apps
-
+| moppLibErrorLdapResponseNotFound | 10022 | Empty Ldap response
+| moppLibErrorDuplicatedFilename | 10023 | Filename already exists in container
 
 <br><a name="constants_notifications"></a></br>
 ## Notifications
@@ -904,6 +905,9 @@ MoppLibConstants.h
 | PersonalDataBlock | ```void (^)(MoppLibPersonalData *personalData);``` | MoppLibPersonalData* type object returned on successful operation
 | SignatureStatusBlock | ```void (^) (MoppLibContainer *container, NSError *error, NSString *status);``` | Block used for signature status information
 | ContainerBlock | ```void (^)(MoppLibContainer *container);``` | MoppLibContainer* type object returned on successful container operation
+| LdapBlock | ```void (^)(NSMutableArray *ldapResponse);```| NSMutableArray* type object returned on successful operation
+| CdocContainerBlock | ```void (^)(CdocInfo *cdocInfo);```| CdocInfo* type object returned on successful operation
+| DecryptedDataBlock | ```void (^)(NSMutableDictionary *decryptedData);```| NSMutableDictionary* type object returned on successful operation
 | MobileCreateSignatureResponseBlock | ```void (^)(MoppLibMobileCreateSignatureResponse);``` | Mobile-ID signature response object return on successful Mobile-ID sign operation
 | BoolBlock | ```void (^)(BOOL);``` | Block type with ```BOOL``` as a parameter
 | NumberBlock | ```void (^)(NSNumber*)``` | Block type with ```NSNumber*``` as a parameter
