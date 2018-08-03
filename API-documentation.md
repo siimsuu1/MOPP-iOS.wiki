@@ -56,6 +56,9 @@
     * [MoppLibDataFile](#response_object_datafile)
     * [MoppLibSignature](#response_object_signature)
     * [MoppLibMobileCreateSignatureResponse](#response_object_mobilecreatesignatureresponse)
+    * [CdocInfo](#response_object_cdocinfo)
+    * [Addressee](#response_object_addressee)
+    * [CryptoDataFile](#response_object_cryptodatafile)
 
 <br><a name="mopplib_manager"></a></br>
 ### <span style="color:#006EB5">_MoppLib Manager_</span>
@@ -640,7 +643,7 @@ MoppLibCryptoActions.h, @interface MoppLibCryptoActions
 | Parameter | Type | Description
 | ------ | ------ | ----
 | identifier | ```NSString*``` | LDAP search request identifier
-| success | ```LdapBlock``` | Called on successful completion of action. Includes ldap respone data as LdapResponse.
+| success | ```LdapBlock``` | Called on successful completion of action. Includes ldap respone data as ```LdapResponse```.
 | failure | ```FailureBlock``` | Block to be called when action fails. Includes error
 #### Return value
 None
@@ -658,8 +661,8 @@ MoppLibCryptoActions.h, @interface MoppLibCryptoActions
 | Parameter | Type | Description
 | ------ | ------ | ----
 | fullPath | ```NSString*``` | Full path of encrypted file
-| dataFiles | ```NSArray*``` | Data files to be encrypted
-| addressees | ```NSArray*``` | Addressees of the encrypted file
+| dataFiles | ```NSArray*``` | Array of ```CryptoDataFile``` associated with data files to be encrypted
+| addressees | ```NSArray*``` | Array of ```Addressee``` associated with addressees of the encrypted file
 | success | ```VoidBlock``` | Called when file is encrypted successfully
 | failure | ```FailureBlock``` | Called when something went wrong with encryption
 #### Return value
@@ -905,7 +908,7 @@ MoppLibConstants.h
 | PersonalDataBlock | ```void (^)(MoppLibPersonalData *personalData);``` | MoppLibPersonalData* type object returned on successful operation
 | SignatureStatusBlock | ```void (^) (MoppLibContainer *container, NSError *error, NSString *status);``` | Block used for signature status information
 | ContainerBlock | ```void (^)(MoppLibContainer *container);``` | MoppLibContainer* type object returned on successful container operation
-| LdapBlock | ```void (^)(NSMutableArray *ldapResponse);```| NSMutableArray* type object returned on successful operation
+| LdapBlock | ```void (^)(NSMutableArray *ldapResponse);```| NSMutableArray* of  ```Addressee``` objects returned on successful operation
 | CdocContainerBlock | ```void (^)(CdocInfo *cdocInfo);```| CdocInfo* type object returned on successful operation
 | DecryptedDataBlock | ```void (^)(NSMutableDictionary *decryptedData);```| NSMutableDictionary* type object returned on successful operation
 | MobileCreateSignatureResponseBlock | ```void (^)(MoppLibMobileCreateSignatureResponse);``` | Mobile-ID signature response object return on successful Mobile-ID sign operation
@@ -1007,3 +1010,34 @@ MoppLibMobileCreateSignatureResponse.h, @interface MoppLibMobileCreateSignatureR
 | challengeId | ```NSString*``` | Mobile-ID challenge ID
 | sessCode | ```NSInteger``` | Session code
 | status | ```NSString*``` | Signature response status
+
+<br><a name="response_object_cdocinfo"></a></br>
+## CdocInfo
+CdocInfo.h, @interface CdocInfo
+#### Properties
+| Name | Type | Description
+| ---- | ---- | ----
+| addressees | ```NSMutableArray<Addressee *>``` | Cdoc container addressees
+| dataFiles | ```NSMutableArray<CryptoDataFile *>``` | Cdoc container data files
+
+<br><a name="response_object_addressee"></a></br>
+## Addressee
+Addressee.h, @interface Addressee
+#### Properties
+| Name | Type | Description
+| ---- | ---- | ----
+| givenName | ```NSString*``` | Given name of addressee
+| surname | ```NSString*``` | Surname of addressee
+| identifier | ```NSString*``` | Identifier of addressee
+| type | ```NSString*``` | Type of addressee certificate
+| cert | ```NSData*``` | Auth certificate of addressee
+| validTo | ```NSDate*``` | Expiration date of addressee auth certificate
+
+<br><a name="response_object_cryptodatafile"></a></br>
+## CryptoDataFile
+CryptoDataFile.h, @interface CryptoDataFile
+#### Properties
+| Name | Type | Description
+| ---- | ---- | ----
+| filename | ```NSString*``` | Filename of data file
+| filePath | ```NSString*``` | File path of data file
