@@ -4,7 +4,7 @@ You can find build under [releases](https://github.com/open-eid/MOPP-iOS/release
 # Adding MoppLib framework to your project
 1. Download latest version of framework if you haven't done so yet, and unpack it.
 2. Drag and drop framework to you project in Xcode.
-3. Select **General** tab in your project settings and add MoppLib.framework under **Embedded binaries**
+3. Select **General** tab in your project settings and add MoppLib.framework/CryptoLib.framework/cdoc.framework under **Embedded binaries**
 4. In **Build Settings**, set **Always Embed Swift Standard Libraries** to **YES**
 5. In **Build Settings**, set **Enable Bitcode** to **NO**
 

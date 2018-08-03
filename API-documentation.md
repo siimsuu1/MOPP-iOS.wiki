@@ -30,6 +30,11 @@
         * [changePin2WithPuk](#pin_actions_changepin2withpuk)
         * [unblockPin1](#pin_actions_unlockpin1)
         * [unblockPin2](#pin_actions_unlockpin2)
+    * [_Crypto Actions_](#crypto_actions)
+        * [searchLdapData](#crypto_actions_searchldap)
+        * [encryptData](#crypto_actions_encryptdata)
+        * [decryptData](#crypto_actions_decryptdata)
+        * [parseCdocInfo](#crypto_actions_parsecdoc)
     * [_Mobile-ID service_](#mobile_id)
         * [mobileCreateSignature](#mobile_id_create_signature)
         * [cancelMobileSignatureStatusPolling](#mobile_id_cancel_polling)
@@ -621,6 +626,83 @@ None
 #### Remarks
 This method unblocks PIN2 code using PUK
 
+<br><a name="crypto_actions"></a></br>
+### <span style="color:#006EB5">Crypto Actions</span>
+
+<br><a name="crypto_actions_searchldap"></a></br>
+## searchLdapData
+MoppLibCryptoActions.h, @interface MoppLibCryptoActions
+#### Syntax
+```objectivec
+- (void)searchLdapData:(NSString *)identifier success:(LdapBlock)success failure:(FailureBlock)failure;
+```
+#### Parameters
+| Parameter | Type | Description
+| ------ | ------ | ----
+| identifier | ```NSString*``` | LDAP search request identifier
+| success | ```LdapBlock``` | Called on successful completion of action. Includes ldap respone data as LdapResponse.
+| failure | ```FailureBlock``` | Block to be called when action fails. Includes error
+#### Return value
+None
+#### Remarks
+This method is used to search ldap data
+
+<br><a name="crypto_actions_encryptdata"></a></br>
+## encryptData
+MoppLibCryptoActions.h, @interface MoppLibCryptoActions
+#### Syntax
+```objectivec
+- (void)encryptData:(NSString *)fullPath withDataFiles:(NSArray*)dataFiles withAddressees:(NSArray*)addressees success:(VoidBlock)success failure:(FailureBlock)failure;
+```
+#### Parameters
+| Parameter | Type | Description
+| ------ | ------ | ----
+| fullPath | ```NSString*``` | Full path of encrypted file
+| dataFiles | ```NSArray*``` | Data files to be encrypted
+| addressees | ```NSArray*``` | Addressees of the encrypted file
+| success | ```VoidBlock``` | Called when file is encrypted successfully
+| failure | ```FailureBlock``` | Called when something went wrong with encryption
+#### Return value
+None
+#### Remarks
+This method is used to encrypt data
+
+<br><a name="crypto_actions_decryptdata"></a></br>
+## decryptData
+MoppLibCryptoActions.h, @interface MoppLibCryptoActions
+#### Syntax
+```objectivec
+- (void)decryptData:(NSString *)fullPath withPin1:(NSString*)pin1 success:(DecryptedDataBlock)success failure:(FailureBlock)failure;
+```
+#### Parameters
+| Parameter | Type | Description
+| ------ | ------ | ----
+| fullPath | ```NSString*``` | Full path of encrypted file
+| pin1 | ```NSString*``` | PIN1 code
+| success | ```DecryptedDataBlock``` | Called when file is decrypted successfully
+| failure | ```FailureBlock``` | Called when something went wrong with decryption
+#### Return value
+None
+#### Remarks
+This method is used to decrypt CDOC
+
+<br><a name="crypto_actions_parsecdoc"></a></br>
+## parseCdocInfo
+MoppLibCryptoActions.h, @interface MoppLibCryptoActions
+#### Syntax
+```objectivec
+- (void)parseCdocInfo:(NSString *)fullPath success:(CdocContainerBlock)success failure:(FailureBlock)failure;
+```
+#### Parameters
+| Parameter | Type | Description
+| ------ | ------ | ----
+| fullPath | ```NSString*``` | Full path of CDOC container
+| success | ```CdocContainerBlock``` | Called when file is parsed successfully
+| failure | ```FailureBlock``` | Called when something went wrong with parsing
+#### Return value
+None
+#### Remarks
+This method is used to parse and get info of CDOC container
 
 <br><a name="mobile_id"></a></br>
 ### <span style="color:#006EB5">Mobile-ID Service</span>
