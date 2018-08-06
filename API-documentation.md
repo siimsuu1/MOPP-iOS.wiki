@@ -643,7 +643,7 @@ MoppLibCryptoActions.h, @interface MoppLibCryptoActions
 | Parameter | Type | Description
 | ------ | ------ | ----
 | identifier | ```NSString*``` | LDAP search request identifier
-| success | ```LdapBlock``` | Called on successful completion of action. Includes ldap respone data as ```LdapResponse```.
+| success | ```LdapBlock``` | Called on successful completion of action.
 | failure | ```FailureBlock``` | Block to be called when action fails. Includes error
 #### Return value
 None
