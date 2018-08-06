@@ -1,4 +1,4 @@
-# My menu
+# Wiki menu
 * [Home][home]
 * [Getting started][getting-started]
 * [Managing containers][managing-containers]
