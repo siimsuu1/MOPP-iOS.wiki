@@ -11,4 +11,3 @@ Check out [Getting started](../wiki/Getting-started) section of this wiki to set
 To learn what you can do with physical ID-card, go to [Working with card reader](../wiki/Working-with-card-readers) section.
 
 To get acquainted with all the available functionality, visit [API documentation](../wiki/API-documentation) section.
-![Architecture](https://github.com/siimsuu1/MOPP-iOS/wiki/IOS_MOPP.png)
