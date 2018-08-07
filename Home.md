@@ -4,7 +4,7 @@ Application uses MoppLib framework for cryptographic actions.
 ![Architecture](https://github.com/siimsuu1/MOPP-iOS/wiki/IOS_MOPP.png)
 
 # What is MoppLib?
-MoppLib is an iOS framework, that enables signing documents in iOS applications and reading data from physical ID-card. It also supports signing with Mobile-ID
+MoppLib is an iOS framework, that enables signing/encrypting/decrypting documents in iOS applications and reading data from physical ID-card. It also supports signing with Mobile-ID
 
 # How can I use it in my application?
 Check out [Getting started](../wiki/Getting-started) section of this wiki to setup MoppLib framework in your project.
